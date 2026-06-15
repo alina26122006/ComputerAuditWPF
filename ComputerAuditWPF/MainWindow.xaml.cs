@@ -1,12 +1,13 @@
-﻿using System;
+﻿using ComputerAuditWPF.Data;
+using ComputerAuditWPF.Models;
+using ComputerAuditWPF.Services;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
-using ComputerAuditWPF.Data;
-using ComputerAuditWPF.Models;
 
 namespace ComputerAuditWPF
 {
@@ -14,10 +15,12 @@ namespace ComputerAuditWPF
     {
         private ApplicationDbContext _context;
         private string _connectionString;
+        private ExportService _exportService;
 
         public MainWindow()
         {
             InitializeComponent();
+            _exportService = new ExportService();
             Loaded += MainWindow_Loaded;
         }
 
@@ -450,6 +453,33 @@ namespace ComputerAuditWPF
             {
                 MessageBox.Show("Выберите компьютер для просмотра деталей", "Предупреждение",
                     MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+        }
+
+        
+
+        private void BtnExportComputersExcel_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                var computers = _context.PCs
+                    .Include(p => p.User)
+                    .Include(p => p.Office)
+                    .ToList();
+
+                if (computers.Count == 0)
+                {
+                    MessageBox.Show("Нет данных для экспорта", "Предупреждение",
+                        MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
+                _exportService.ExportComputersToExcel(computers, "Компьютеры");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка при экспорте: {ex.Message}", "Ошибка",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
     }

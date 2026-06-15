@@ -25,7 +25,11 @@
                         <Button x:Name="btnDeleteComputer" Content="🗑️ Удалить" Width="100" Height="30" Margin="0,0,10,0" Click="BtnDeleteComputer_Click"/>
                         <Button x:Name="btnRefreshComputers" Content="🔄 Обновить" Width="100" Height="30" Click="BtnRefreshComputers_Click"/>
                         <Button x:Name="btnShowDetails" Content="📋 Показать детали" Width="130" Height="30" 
+                                
             Margin="10,0,0,0" Click="BtnShowDetails_Click" Background="LightBlue"/>
+
+                        <Button x:Name="btnExportComputersExcel" Content="Экспорт в Excel" Width="130" Height="30" Margin="0,0,10,0" Click="BtnExportComputersExcel_Click"/>
+
                     </StackPanel>
 
                     <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,10">
@@ -122,6 +126,9 @@
                         <Button x:Name="btnEditOffice" Content="✏️ Редактировать" Width="120" Height="30" Margin="0,0,10,0" Click="BtnEditOffice_Click"/>
                         <Button x:Name="btnDeleteOffice" Content="🗑️ Удалить" Width="100" Height="30" Margin="0,0,10,0" Click="BtnDeleteOffice_Click"/>
                         <Button x:Name="btnRefreshOffices" Content="🔄 Обновить" Width="100" Height="30" Click="BtnRefreshOffices_Click"/>
+                        <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}" Margin="5,0"/>
+                       
+
                     </StackPanel>
 
                     <DataGrid x:Name="dgOffices" Grid.Row="1" AutoGenerateColumns="False" 
